@@ -110,18 +110,28 @@
   text-align: center;
 }
 
-.page-title {
-  margin: 0;
-  padding: 30px 60px;
-  font-size: 1.6rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  color: var(--text-h);
+.page-heading {
+  padding: 30px 16px;
   background: radial-gradient(
     closest-side,
     color-mix(in srgb, var(--bg) 85%, transparent) 55%,
     transparent 100%
   );
+}
+
+.page-title {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--text-h);
+}
+
+.page-subtitle {
+  margin: 4px 0 0;
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--text);
 }
 
 .modal-backdrop {

@@ -212,7 +212,10 @@ function App() {
           ))}
         </main>
         <footer className="page-footer">
-          <h1 className="page-title">Visual treasures advent</h1>
+          <div className="page-heading">
+            <h1 className="page-title">Visual treasures advent</h1>
+            <p className="page-subtitle">Unleash your imagination!</p>
+          </div>
         </footer>
       </div>
       {media && <MediaModal media={media} onClose={() => setMedia(null)} />}
