@@ -40,6 +40,15 @@
   margin-inline-end: calc(10% + var(--shift, 0%));
 }
 
+@media (max-width: 560px) {
+  .door {
+    margin-inline-start: calc(3% + var(--shift, 0%) * 0.675);
+  }
+  .door.pos-1 {
+    margin-inline-end: calc(3% + var(--shift, 0%) * 0.675);
+  }
+}
+
 .door:focus-visible {
   outline: 2px solid var(--path);
   outline-offset: 4px;
