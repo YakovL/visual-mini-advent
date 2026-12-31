@@ -1,9 +1,16 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { adventItems } from './advent'
 import Door from './Door'
+import MediaModal, { type Media } from './MediaModal'
 import './App.css'
 
 const STORAGE_KEY = 'advent-open-doors'
+
+// Take over scroll position so reloads start at the bottom (door 1),
+// not wherever the browser left off.
+if ('scrollRestoration' in window.history) {
+  window.history.scrollRestoration = 'manual'
+}
 
 function mulberry32(seed: number) {
   return () => {
@@ -73,6 +80,7 @@ function smoothPath(pts: { x: number; y: number }[]): string {
 
 function App() {
   const [openDoors, setOpenDoors] = useState<number[]>(readOpenDoors)
+  const [media, setMedia] = useState<Media | null>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const doorRefs = useRef<(HTMLDivElement | null)[]>([])
   const [metrics, setMetrics] = useState<{
@@ -80,6 +88,10 @@ function App() {
     h: number
     doors: Rect[]
   } | null>(null)
+
+  useLayoutEffect(() => {
+    window.scrollTo(0, document.documentElement.scrollHeight)
+  }, [])
 
   useLayoutEffect(() => {
     const container = containerRef.current
@@ -151,7 +163,7 @@ function App() {
       >
         ↻
       </button>
-      <main className="doors" ref={containerRef}>
+      <div className="page" ref={containerRef}>
         {metrics && (
           <svg
             className="trail"
@@ -176,27 +188,34 @@ function App() {
             <path d={trail} stroke="url(#trail-grad)" />
           </svg>
         )}
-        {adventItems.map((item, i) => (
-          <Door
-            key={i}
-            ref={(el) => {
-              doorRefs.current[i] = el
-            }}
-            index={i}
-            item={item}
-            shift={DOOR_SHIFTS[i]}
-            openAngle={OPEN_ANGLES[i]}
-            open={openDoors.includes(i)}
-            onToggle={() => toggleDoor(i)}
-            printD={trail}
-            viewBox={
-              metrics
-                ? `${metrics.doors[i].x} ${metrics.doors[i].y} ${metrics.doors[i].w} ${metrics.doors[i].h}`
-                : undefined
-            }
-          />
-        ))}
-      </main>
+        <main className="doors">
+          {adventItems.map((item, i) => (
+            <Door
+              key={i}
+              ref={(el) => {
+                doorRefs.current[i] = el
+              }}
+              index={i}
+              item={item}
+              shift={DOOR_SHIFTS[i]}
+              openAngle={OPEN_ANGLES[i]}
+              open={openDoors.includes(i)}
+              onToggle={() => toggleDoor(i)}
+              onOpenMedia={setMedia}
+              printD={trail}
+              viewBox={
+                metrics
+                  ? `${metrics.doors[i].x} ${metrics.doors[i].y} ${metrics.doors[i].w} ${metrics.doors[i].h}`
+                  : undefined
+              }
+            />
+          ))}
+        </main>
+        <footer className="page-footer">
+          <h1 className="page-title">Visual treasures advent</h1>
+        </footer>
+      </div>
+      {media && <MediaModal media={media} onClose={() => setMedia(null)} />}
     </>
   )
 }

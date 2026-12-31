@@ -1,5 +1,8 @@
-.doors {
+.page {
   position: relative;
+}
+
+.doors {
   display: flex;
   flex-direction: column-reverse;
   gap: clamp(48px, 9vh, 88px);
@@ -53,12 +56,121 @@
 }
 
 .door-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   padding: 10px;
   background: var(--inside);
   box-shadow: inset 0 0 0 2px var(--inside-edge);
   color: var(--text-h);
   font-size: 16px;
   text-align: center;
+}
+
+.door-media {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.door-media-btn {
+  padding: 2px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--path);
+  cursor: pointer;
+  line-height: 0;
+  transition: transform 0.2s;
+}
+
+.door-media-btn:hover {
+  transform: scale(1.15);
+}
+
+.door-media-btn:focus-visible {
+  outline: 2px solid var(--path);
+  outline-offset: 2px;
+}
+
+.page-footer {
+  position: relative;
+  z-index: 1;
+  padding: 8px 16px 48px;
+  text-align: center;
+}
+
+.page-title {
+  margin: 0;
+  padding: 30px 60px;
+  font-size: 1.6rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--text-h);
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--bg) 85%, transparent) 55%,
+    transparent 100%
+  );
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.modal {
+  position: relative;
+  width: min(880px, 100%);
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4);
+}
+
+.modal.video {
+  aspect-ratio: 16 / 9;
+}
+
+.modal.image {
+  width: auto;
+  max-width: min(880px, 100%);
+}
+
+.modal-img {
+  display: block;
+  max-width: 100%;
+  max-height: 82vh;
+}
+
+.modal iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.modal-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
 }
 
 .door-flap {

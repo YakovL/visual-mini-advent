@@ -1,5 +1,6 @@
 import type { CSSProperties, Ref } from 'react'
 import type { AdventItem } from './advent'
+import { PictureIcon, YouTubeIcon, type Media } from './MediaModal'
 
 interface DoorProps {
   item: AdventItem
@@ -10,6 +11,7 @@ interface DoorProps {
   openAngle: number
   open: boolean
   onToggle: () => void
+  onOpenMedia: (media: Media) => void
   /** `d` attribute of the trail, expressed in container coordinates */
   printD: string
   /** viewBox mapping the door's rect inside the container onto the print svg */
@@ -24,6 +26,7 @@ export default function Door({
   openAngle,
   open,
   onToggle,
+  onOpenMedia,
   printD,
   viewBox,
   ref,
@@ -44,7 +47,39 @@ export default function Door({
         }
       }}
     >
-      <div className="door-content">{item.text}</div>
+      <div className="door-content">
+        <span>{item.text}</span>
+        <span className="door-media">
+          {item.youtube && (
+            <button
+              type="button"
+              className="door-media-btn"
+              aria-label="Play video"
+              onClick={(e) => {
+                e.stopPropagation()
+                onOpenMedia({ kind: 'video', url: item.youtube as string })
+              }}
+              onKeyDown={(e) => e.stopPropagation()}
+            >
+              <YouTubeIcon />
+            </button>
+          )}
+          {item.image && (
+            <button
+              type="button"
+              className="door-media-btn"
+              aria-label="View image"
+              onClick={(e) => {
+                e.stopPropagation()
+                onOpenMedia({ kind: 'image', url: item.image as string })
+              }}
+              onKeyDown={(e) => e.stopPropagation()}
+            >
+              <PictureIcon />
+            </button>
+          )}
+        </span>
+      </div>
       <div
         className="door-flap"
         style={{ '--open-angle': `${openAngle}deg` } as CSSProperties}
